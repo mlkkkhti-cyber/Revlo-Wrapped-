@@ -1,0 +1,6 @@
+{
+  "name": "Revlo Wrapped",
+  "description": "2026 Season Wrapped for Revlo Car Spotting — 10-slide interactive story deck with 3D Mythic card reveals, spec dossiers, and collectible stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-obsidian: #050608;
+    --card-carbon: #0F1117;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #FFFFFF;
+    --text-muted: #8E95A5;
+    --amber-film: #F59E0B;
+  }
+
+  body {
+    background-color: #050608;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-heading {
+  font-family: 'Barlow Condensed', -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Transform Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Prismatic Holographic Shimmer */
+@keyframes holographicShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.holographic-foil {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.35) 0%,
+    rgba(0, 255, 255, 0.3) 25%,
+    rgba(255, 0, 128, 0.35) 50%,
+    rgba(147, 51, 234, 0.3) 75%,
+    rgba(255, 215, 0, 0.35) 100%
+  );
+  background-size: 300% 300%;
+  animation: holographicShimmer 4s ease infinite;
+}
+
+.holographic-border {
+  background: linear-gradient(
+    135deg,
+    #F59E0B 0%,
+    #06B6D4 25%,
+    #EC4899 50%,
+    #8B5CF6 75%,
+    #F59E0B 100%
+  );
+  background-size: 300% 300%;
+  animation: holographicShimmer 3s ease infinite;
+}
+
+/* Film Develop Darkroom Glow */
+@keyframes darkroomDevelop {
+  0% {
+    filter: brightness(0.2) contrast(1.5) sepia(0.8) hue-rotate(-30deg);
+    opacity: 0.7;
+  }
+  50% {
+    filter: brightness(0.6) contrast(1.2) sepia(0.4) hue-rotate(-15deg);
+    opacity: 0.9;
+  }
+  100% {
+    filter: brightness(1) contrast(1) sepia(0) hue-rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-film-develop {
+  animation: darkroomDevelop 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Shutter Flash Animation */
+@keyframes cameraShutterFlash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.shutter-flash-active {
+  animation: cameraShutterFlash 0.35s ease-out forwards;
+}
+
+/* Hide scrollbars for clean story feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
